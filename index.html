@@ -71,9 +71,11 @@ body{margin:0;background:radial-gradient(120% 90% at 50% 20%,var(--bg),var(--bg2
 .card .msg p:last-child{margin-bottom:0}
 .card .again{margin-top:28px;min-height:44px;padding:0 22px;border-radius:999px;border:2px solid var(--pink);background:transparent;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
 .card .again:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.photos{display:flex;justify-content:center;gap:clamp(12px,4vw,28px);margin:36px auto 0;max-width:520px}
-.photo{flex:0 1 220px;border:0;margin:0;padding:8px 8px 28px;background:#fff8fb;border-radius:4px;box-shadow:0 12px 26px rgba(0,0,0,.38);cursor:zoom-in;transform:rotate(-4deg)}
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,220px));justify-content:center;gap:clamp(18px,5vw,32px) clamp(12px,4vw,28px);margin:36px auto 0}
+.photo{border:0;margin:0;padding:8px 8px 28px;background:#fff8fb;border-radius:4px;box-shadow:0 12px 26px rgba(0,0,0,.38);cursor:zoom-in;transform:rotate(-4deg)}
 .photo:nth-child(2){transform:rotate(3.5deg);margin-top:20px}
+.photo:nth-child(3){transform:rotate(2.5deg);margin-top:-8px}
+.photo:nth-child(4){transform:rotate(-3deg);margin-top:12px}
 .photo img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px;background:#3e0d27}
 .photo:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 .zoom{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;background:rgba(30,5,18,.9);opacity:0;pointer-events:none;transition:opacity .25s;cursor:zoom-out}
@@ -99,6 +101,8 @@ body{margin:0;background:radial-gradient(120% 90% at 50% 20%,var(--bg),var(--bg2
     <div class="photos">
       <button class="photo" aria-label="写真を大きく見る"><img src="photos/photo1.jpg" alt="夜の海辺で撮った二人の写真" style="object-position:38% 50%"></button>
       <button class="photo" aria-label="写真を大きく見る"><img src="photos/photo2.jpg" alt="ワンちゃんと一緒に撮った写真" style="object-position:58% 50%"></button>
+      <button class="photo" aria-label="写真を大きく見る"><img src="photos/photo3.jpg" alt="ワンちゃんを抱っこしてピースしている写真" style="object-position:50% 18%"></button>
+      <button class="photo" aria-label="写真を大きく見る"><img src="photos/photo4.jpg" alt="夜のお出かけで撮った二人の写真" style="object-position:30% 50%"></button>
     </div>
     <button class="again" id="again">もう一回お祝い</button>
   </div>
