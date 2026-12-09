@@ -60,11 +60,14 @@ body{margin:0;background:radial-gradient(120% 90% at 50% 20%,var(--bg),var(--bg2
 </main>
 
 <style>
-.card{position:fixed;inset:0;display:grid;place-items:center;padding:28px max(6vw,20px);text-align:center;z-index:2;pointer-events:none;opacity:0}
+.card{position:fixed;inset:0;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;padding:40px max(6vw,20px) 48px;text-align:center;z-index:2;pointer-events:none;opacity:0}
+.card>div{margin:auto 0;width:100%}
 .show .card{pointer-events:auto;opacity:1}
 .card h1{margin:0;font:400 clamp(58px,17vw,128px)/1 "Yellowtail",cursive;color:var(--gold);text-shadow:0 4px 0 rgba(0,0,0,.18);text-wrap:balance}
-.card .sub{margin:.2em 0 0;font-size:clamp(20px,5.4vw,28px);font-weight:700;color:var(--pink)}
-.card p.msg{max-width:30em;margin:26px auto 0;color:var(--soft)}
+.card .sub{margin:.2em 0 0;word-break:keep-all;font-size:clamp(20px,5.4vw,28px);font-weight:700;color:var(--pink)}
+.card .msg{max-width:30em;margin:26px auto 0;color:var(--soft);font-size:clamp(15px,4vw,17px);word-break:keep-all;overflow-wrap:anywhere}
+.card .msg p{margin:0 0 1.2em}
+.card .msg p:last-child{margin-bottom:0}
 .card .again{margin-top:28px;min-height:44px;padding:0 22px;border-radius:999px;border:2px solid var(--pink);background:transparent;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
 .card .again:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .show .card>div>*{animation:rise .9s cubic-bezier(.2,.8,.3,1) both}
@@ -76,8 +79,14 @@ body{margin:0;background:radial-gradient(120% 90% at 50% 20%,var(--bg),var(--bg2
 <section class="card" id="card" aria-live="polite">
   <div>
     <h1>Happy Birthday!</h1>
-    <p class="sub">お誕生日おめでとう</p>
-    <p class="msg">生まれてきてくれて、出会ってくれてありがとう。<br>今年もたくさん笑える一年になりますように。<br>これからもよろしくね。</p>
+    <p class="sub">みそちゃん、<wbr>22歳おめでとう！</p>
+    <div class="msg">
+      <p>VRプロジェクトで<wbr>出会ってから、<wbr>いろいろあったけど、<br>こうしてまた<wbr>お祝いできるのが、<wbr>すごくうれしいです。</p>
+      <p>趣味を否定しないで<wbr>聞いてくれるところ。<br>「好き」を<wbr>たくさん言葉に<wbr>してくれるところ。<br>いつもオシャレで、<wbr>とにかく可愛いところ。<br>一緒にいても<wbr>気張らずに<wbr>安心できるところが<wbr>好きです。</p>
+      <p>話を聞いてるつもりで<wbr>聞けてなかったり、<br>気づくのが<wbr>遅かったり、<wbr>迷惑かけてばっかりで<wbr>ごめんね。<br>それでも、<wbr>これからもずっと<wbr>一緒にいたいです。</p>
+      <p>二人で行った<wbr>免許合宿も、<wbr>今ではいい思い出だね。<br>就職したら<wbr>離れちゃうけど、<wbr>休みの日は<wbr>ちょっと贅沢な<wbr>デートをしよう。<br>いいランチも<wbr>ディナーも、<wbr>テーマパークとか、<wbr>もちろんキャンプも。<br>社会人のお財布で、<wbr>たくさん楽しみたい！</p>
+      <p>22歳のみそちゃんが、<wbr>笑顔いっぱいの<wbr>一年を<wbr>過ごせますように。<br>これからもよろしくね。</p>
+    </div>
     <button class="again" id="again">もう一回お祝い</button>
   </div>
 </section>
