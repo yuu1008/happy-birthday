@@ -63,23 +63,16 @@ button{-webkit-appearance:none;appearance:none}
 .letter .msg p{margin:0 0 2em}.letter .msg p:last-child{margin-bottom:0}
 
 /* チェキ */
-.chekis{margin:34px 0 4px;display:grid;gap:clamp(16px,5vw,26px)}
-.row{display:flex;gap:clamp(10px,3vw,18px);align-items:flex-start}
-.cheki{position:relative;display:block;border:0;margin:0;padding:0;background:#fdfdfb;border-radius:3px;box-shadow:0 1px 1px rgba(0,0,0,.08),0 8px 18px rgba(30,30,60,.25);cursor:zoom-in}
-.cheki.wide{flex:108 1 0;aspect-ratio:108/86}
-.cheki.mini{flex:54 1 0;aspect-ratio:54/86}
-.cheki img{position:absolute;top:7.6%;height:72%;left:4.2%;width:91.6%;object-fit:cover;background:#1a1f45}
-.cheki.mini img{left:7.4%;width:85.2%}
-.cheki::before{content:"";position:absolute;z-index:1;top:-9px;left:50%;width:34%;max-width:70px;height:18px;transform:translateX(-50%) rotate(-4deg);background:rgba(255,217,138,.72);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.cheki.mini::before{width:56%}
-.r1 .cheki:nth-child(1){transform:rotate(-3deg)}
-.r1 .cheki:nth-child(2){transform:rotate(4deg) translateY(8px)}
-.r1 .cheki:nth-child(2)::before{background:rgba(205,191,255,.75);transform:translateX(-50%) rotate(5deg)}
-.solo .cheki{flex:0 0 78%}
-.r2{justify-content:flex-start}.r3{justify-content:flex-end}
-.r2 .cheki{transform:rotate(2.5deg)}
-.r2 .cheki::before{background:rgba(160,200,230,.7)}
-.r3 .cheki{transform:rotate(-2.5deg)}
+.chekis{margin:34px 0 8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,5vw,30px) clamp(12px,4vw,24px)}
+.cheki{position:relative;display:block;border:0;margin:0;padding:0;aspect-ratio:72/86;background:#fdfdfb;border-radius:3px;box-shadow:0 1px 1px rgba(0,0,0,.08),0 8px 18px rgba(30,30,60,.25);cursor:zoom-in}
+.cheki img{position:absolute;top:8.1%;left:6.9%;width:86.1%;height:72.1%;object-fit:cover;background:#1a1f45}
+.cheki::before{content:"";position:absolute;z-index:1;top:-9px;left:50%;width:42%;height:18px;transform:translateX(-50%) rotate(-4deg);background:rgba(255,217,138,.72);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.cheki:nth-child(1){transform:rotate(-3deg)}
+.cheki:nth-child(2){transform:rotate(3deg) translateY(8px)}
+.cheki:nth-child(2)::before{background:rgba(205,191,255,.75);transform:translateX(-50%) rotate(5deg)}
+.cheki:nth-child(3){transform:rotate(2deg)}
+.cheki:nth-child(3)::before{background:rgba(160,200,230,.7)}
+.cheki:nth-child(4){transform:rotate(-2.5deg) translateY(8px)}
 .cheki:focus-visible{outline:2px solid #b8862b;outline-offset:4px}
 
 .again{display:block;margin:40px auto 0;min-height:44px;padding:0 24px;border-radius:999px;border:1px solid var(--gold);background:rgba(255,217,138,.08);color:var(--gold);font:inherit;font-size:15px;letter-spacing:.08em;cursor:pointer}
@@ -148,16 +141,10 @@ button{-webkit-appearance:none;appearance:none}
       <p>22歳のみそちゃんが、<wbr>笑顔いっぱいの<wbr>一年を<wbr>過ごせますように。<br>これからもよろしくね。</p>
     </div>
     <div class="chekis">
-      <div class="row r1">
-        <button class="cheki wide" aria-label="写真を大きく見る"><img src="photos/photo1.jpg" alt="夜の海辺で撮った二人の写真" style="object-position:50% 62%"></button>
-        <button class="cheki mini" aria-label="写真を大きく見る"><img src="photos/photo3.jpg" alt="ワンちゃんを抱っこしてピースしている写真" style="object-position:50% 30%"></button>
-      </div>
-      <div class="row solo r2">
-        <button class="cheki wide" aria-label="写真を大きく見る"><img src="photos/photo2.jpg" alt="ワンちゃんと一緒に撮った写真" style="object-position:50% 35%"></button>
-      </div>
-      <div class="row solo r3">
-        <button class="cheki wide" aria-label="写真を大きく見る"><img src="photos/photo4.jpg" alt="夜のお出かけで撮った二人の写真" style="object-position:50% 40%"></button>
-      </div>
+      <button class="cheki" aria-label="写真を大きく見る"><img src="photos/photo1.jpg" alt="夜の海辺で撮った二人の写真" style="object-position:38% 50%"></button>
+      <button class="cheki" aria-label="写真を大きく見る"><img src="photos/photo2.jpg" alt="ワンちゃんと一緒に撮った写真" style="object-position:58% 50%"></button>
+      <button class="cheki" aria-label="写真を大きく見る"><img src="photos/photo3.jpg" alt="ワンちゃんを抱っこしてピースしている写真" style="object-position:50% 18%"></button>
+      <button class="cheki" aria-label="写真を大きく見る"><img src="photos/photo4.jpg" alt="夜のお出かけで撮った二人の写真" style="object-position:30% 50%"></button>
     </div>
   </article>
   <button class="again" id="again">もう一回お祝い</button>
