@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Birthday</title>
+<meta name="claude:search" content="A surprise birthday card page meant to be opened from a QR code on a phone. A wrapped gift box waits on a berry-colored background; tapping it pops the lid, bursts confetti and reveals a large Happy Birthday title with a short message. Like a digital birthday card or e-card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, playful, one surprise moment
+   IDEA: a wrapped present you open on your phone
+   PICTURE: big gift box -> lid flies, confetti, title
+   COLOUR+TYPE: berry ground, pink + soft gold; Yellowtail script + Zen Maru Gothic
+   LAYOUT: one centered phone screen, nothing to scroll before the reveal */
+:root{color-scheme:light dark;--bg:#6d1a43;--bg2:#3e0d27;--pink:#ff9ec0;--gold:#ffd27a;--ink:#fff4f8;--soft:#f6c9da}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 90% at 50% 20%,var(--bg),var(--bg2));color:var(--ink);font:17px/1.8 "Zen Maru Gothic",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.stage{position:relative;height:100%;display:grid;place-items:center;padding:24px;text-align:center}
+.gift{border:0;background:none;padding:0;cursor:pointer;display:grid;justify-items:center;gap:18px;color:var(--ink);font:inherit}
+.gift:focus-visible{outline:3px solid var(--gold);outline-offset:8px;border-radius:12px}
+.gift svg{width:min(62vw,280px);height:auto;overflow:visible;animation:wob 2.4s ease-in-out infinite}
+@keyframes wob{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-4deg)}82%{transform:rotate(4deg)}88%{transform:rotate(-2deg)}}
+.lid{transition:transform .9s cubic-bezier(.2,.9,.3,1.2),opacity .9s;transform-origin:140px 110px}
+.open .lid{transform:translate(30px,-260px) rotate(28deg);opacity:0}
+.open svg{animation:none}
+.hint{font-size:16px;color:var(--soft);animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.45}}
+.open .hint{opacity:0}
+.gift.gone{transition:opacity .6s .5s,transform .6s .5s;opacity:0;transform:scale(.8);pointer-events:none}
+</style>
+<canvas id="fx"></canvas>
+<main class="stage">
+  <button class="gift" id="gift" aria-label="プレゼントを開ける">
+    <svg viewBox="0 0 280 260" aria-hidden="true">
+      <ellipse cx="140" cy="248" rx="120" ry="10" fill="#000" opacity=".25"/>
+      <rect x="34" y="112" width="212" height="134" rx="8" fill="#ff9ec0"/>
+      <rect x="34" y="112" width="212" height="134" rx="8" fill="url(#shade)"/>
+      <rect x="124" y="112" width="32" height="134" fill="#ffd27a"/>
+      <rect x="124" y="112" width="10" height="134" fill="#fff" opacity=".35"/>
+      <g class="lid">
+        <rect x="22" y="80" width="236" height="40" rx="8" fill="#ffb3cf"/>
+        <rect x="22" y="80" width="236" height="8" rx="4" fill="#fff" opacity=".35"/>
+        <rect x="122" y="80" width="36" height="40" fill="#ffd27a"/>
+        <path d="M140 80c-22-38-70-46-74-20s48 22 74 20z" fill="#ffd27a"/>
+        <path d="M140 80c22-38 70-46 74-20s-48 22-74 20z" fill="#ffc350"/>
+        <circle cx="140" cy="78" r="11" fill="#ffc350"/>
+      </g>
+      <defs><linearGradient id="shade" x1="0" x2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#6d1a43" stop-opacity=".25"/></linearGradient></defs>
+    </svg>
+    <span class="hint">タップして開けてね</span>
+  </button>
+</main>
+
+<style>
+.card{position:fixed;inset:0;display:grid;place-items:center;padding:28px max(6vw,20px);text-align:center;z-index:2;pointer-events:none;opacity:0}
+.show .card{pointer-events:auto;opacity:1}
+.card h1{margin:0;font:400 clamp(58px,17vw,128px)/1 "Yellowtail",cursive;color:var(--gold);text-shadow:0 4px 0 rgba(0,0,0,.18);text-wrap:balance}
+.card .sub{margin:.2em 0 0;font-size:clamp(20px,5.4vw,28px);font-weight:700;color:var(--pink)}
+.card p.msg{max-width:30em;margin:26px auto 0;color:var(--soft)}
+.card .again{margin-top:28px;min-height:44px;padding:0 22px;border-radius:999px;border:2px solid var(--pink);background:transparent;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.card .again:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.show .card>div>*{animation:rise .9s cubic-bezier(.2,.8,.3,1) both}
+.show .card .sub{animation-delay:.25s}.show .card .msg{animation-delay:.5s}.show .card .again{animation-delay:.9s}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.show .card h1{animation:pop 1s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.4) rotate(-6deg)}}
+</style>
+<section class="card" id="card" aria-live="polite">
+  <div>
+    <h1>Happy Birthday!</h1>
+    <p class="sub">お誕生日おめでとう</p>
+    <p class="msg">生まれてきてくれて、出会ってくれてありがとう。<br>今年もたくさん笑える一年になりますように。<br>これからもよろしくね。</p>
+    <button class="again" id="again">もう一回お祝い</button>
+  </div>
+</section>
+
+<script>
+{
+const gift=document.getElementById('gift'),cv=document.getElementById('fx'),ctx=cv.getContext('2d'),again=document.getElementById('again');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cols=['#ffd27a','#ff9ec0','#ffffff','#ffc350','#ff6f9f','#b8f0ff'];
+let parts=[],W=0,H=0,dpr=1,running=false;
+const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)};
+size();addEventListener('resize',size);
+const burst=(x,y,n)=>{
+  for(let i=0;i<n;i++){
+    const a=-Math.PI/2+(Math.random()-.5)*Math.PI*1.1,s=6+Math.random()*10;
+    parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,w:6+Math.random()*7,h:4+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[i%cols.length],round:Math.random()<.3,life:0});
+  }
+  if(!running){running=true;requestAnimationFrame(tick)}
+};
+const tick=()=>{
+  ctx.clearRect(0,0,W,H);
+  parts=parts.filter(p=>p.y<H+40&&p.life<600);
+  for(const p of parts){
+    p.life++;p.vy+=.18;p.vx*=.985;p.vy*=.985;p.x+=p.vx+Math.sin(p.life/12)*.6;p.y+=p.vy;p.r+=p.vr;
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;
+    if(p.round){ctx.beginPath();ctx.arc(0,0,p.h/2+1,0,7);ctx.fill()}else ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.life/8)));
+    ctx.restore();
+  }
+  if(parts.length)requestAnimationFrame(tick);else{running=false;ctx.clearRect(0,0,W,H)}
+};
+const celebrate=()=>{
+  if(reduce)return;
+  burst(W/2,H*.55,160);
+  setTimeout(()=>{burst(W*.15,H,70);burst(W*.85,H,70)},350);
+};
+const open=()=>{
+  if(gift.classList.contains('open'))return;
+  gift.classList.add('open');
+  try{navigator.vibrate&&navigator.vibrate([30,40,60])}catch(e){}
+  setTimeout(celebrate,350);
+  setTimeout(()=>{gift.classList.add('gone');document.body.classList.add('show');again.focus({preventScroll:true})},600);
+};
+gift.addEventListener('click',open);
+again.addEventListener('click',celebrate);
+document.getElementById('card').addEventListener('click',e=>{if(e.target!==again&&document.body.classList.contains('show')&&!reduce)burst(e.clientX,e.clientY,50)});
+}
+</script>
+</body>
+</html>
